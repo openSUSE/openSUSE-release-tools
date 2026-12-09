@@ -332,7 +332,7 @@ class TestCheckSource(OBSLocal.TestCase):
         self.review_bot.check_requests()
 
         review = self.assertReview(req_id, by_user=(self.bot_user, 'declined'))
-        self.assertIn("No changelog. Please use 'osc vc' to update the changes file(s).", review.comment)
+        self.assertIn("Missing a new changes entry. Please use 'osc vc' to update the changes file(s)", review.comment)
 
     @pytest.mark.usefixtures("default_config")
     def test_no_license(self):

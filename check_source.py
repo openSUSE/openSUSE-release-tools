@@ -492,7 +492,7 @@ class CheckSource(ReviewBot.ReviewBot):
                 self.logger.info("Empty PR; skipping changes_updated check")
 
         if not changes_updated and not new_package:
-            self.review_messages['declined'] = "No changelog. Please use 'osc vc' to update the changes file(s)."
+            self.review_messages['declined'] = "Missing a new changes entry. Please use 'osc vc' to update the changes file(s)."
             return False
 
         return True
