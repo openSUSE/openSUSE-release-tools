@@ -1,0 +1,209 @@
+[
+  {
+    "id": 317894,
+    "type": "pull_push",
+    "created_at": "2026-10-30T09:25:50+01:00",
+    "body": "{\"is_force_push\":false,\"commit_ids\":[\"32663c67b0948c1ded94e3396102d4d8d2a4113a2adca37eee04db01057e3b8b\"]}",
+    "user": {
+      "login": "rfrohl"
+    }
+  },
+  {
+    "id": 317902,
+    "type": "review_request",
+    "created_at": "2026-10-30T09:26:14+01:00",
+    "body": "",
+    "user": {
+      "login": "autogits_workflow_pr_bot"
+    },
+    "assignee": {
+      "login": "autogits_obs_staging_bot"
+    }
+  },
+  {
+    "id": 317903,
+    "type": "review_request",
+    "created_at": "2026-10-30T09:26:14+01:00",
+    "body": "",
+    "user": {
+      "login": "autogits_workflow_pr_bot"
+    },
+    "assignee": {
+      "login": "maintenance-release-review"
+    }
+  },
+  {
+    "id": 317904,
+    "type": "review_request",
+    "created_at": "2026-10-30T09:26:14+01:00",
+    "body": "",
+    "user": {
+      "login": "autogits_workflow_pr_bot"
+    },
+    "assignee": {
+      "login": "opensuse-review"
+    }
+  },
+  {
+    "id": 317905,
+    "type": "review_request",
+    "created_at": "2026-10-30T09:26:15+01:00",
+    "body": "",
+    "user": {
+      "login": "autogits_workflow_pr_bot"
+    },
+    "assignee": {
+      "login": "packagehub-review"
+    }
+  },
+  {
+    "id": 317906,
+    "type": "review_request",
+    "created_at": "2026-10-30T09:26:15+01:00",
+    "body": "",
+    "user": {
+      "login": "autogits_workflow_pr_bot"
+    },
+    "assignee": {
+      "login": "qam-openqa-review"
+    }
+  },
+  {
+    "id": 317907,
+    "type": "comment",
+    "created_at": "2026-10-30T09:26:51+01:00",
+    "body": "![Build results](https://gitexplorer.opensuse.org/badge/openSUSE:Backports:SLE-16.1:PullRequest:3600/_table.svg)\n",
+    "user": {
+      "login": "autogits_obs_staging_bot"
+    }
+  },
+  {
+    "id": 317908,
+    "type": "comment",
+    "created_at": "2026-10-30T09:26:51+01:00",
+    "body": "Review by maintenance-release-review represents a group of reviewers: abergmann, amattiazzo, bfilho, cmatos, crazybyte, emanuelecappello, gsonnu, maintenance-robot, mauriziogalli, msmeissn, pluskalm, slemke, sferracci, ggandossi .\n\nDo **not** use standard review interface to review on behalf of the group.\nTo accept the review on behalf of the group, create the following comment: `@maintenance-release-review: approve`.\nTo request changes on behalf of the group, create the following comment: `@maintenance-release-review: decline` followed with lines justifying the decision.\nFuture edits of the comments are ignored, a new comment is required to change the review state.\n\n\nSubmitter is member of this review group, hence they are excluded from being one of the reviewers here",
+    "user": {
+      "login": "maintenance-release-review"
+    }
+  },
+  {
+    "id": 317909,
+    "type": "comment",
+    "created_at": "2026-10-30T09:26:51+01:00",
+    "body": "Review by qam-openqa-review represents a group of reviewers: mimi_vx, mschnitzer, msmeissn, openqa-maintenance, foursixnine-openqa, szarate .\n\nDo **not** use standard review interface to review on behalf of the group.\nTo accept the review on behalf of the group, create the following comment: `@qam-openqa-review: approve`.\nTo request changes on behalf of the group, create the following comment: `@qam-openqa-review: decline` followed with lines justifying the decision.\nFuture edits of the comments are ignored, a new comment is required to change the review state.\n\n\nSubmitter is member of this review group, hence they are excluded from being one of the reviewers here",
+    "user": {
+      "login": "qam-openqa-review"
+    }
+  },
+  {
+    "id": 317910,
+    "type": "comment",
+    "created_at": "2026-10-30T09:26:51+01:00",
+    "body": "Review by opensuse-review represents a group of reviewers: alarrosa, anag, atartamo, bigironman, darix, dimstar, dmach, eroca, jdsn, jengelh, mcalabkova, mstrigl, nkrapp, oertel, RBrownSUSE, simotek, smithfarm .\n\nDo **not** use standard review interface to review on behalf of the group.\nTo accept the review on behalf of the group, create the following comment: `@opensuse-review: approve`.\nTo request changes on behalf of the group, create the following comment: `@opensuse-review: decline` followed with lines justifying the decision.\nFuture edits of the comments are ignored, a new comment is required to change the review state.\n",
+    "user": {
+      "login": "opensuse-review"
+    }
+  },
+  {
+    "id": 317912,
+    "type": "comment",
+    "created_at": "2026-10-30T09:26:55+01:00",
+    "body": "Build is started in https://build.opensuse.org/project/show/openSUSE:Backports:SLE-16.1:PullRequest:3600 .\n",
+    "user": {
+      "login": "autogits_obs_staging_bot"
+    }
+  },
+  {
+    "id": 318083,
+    "type": "review",
+    "created_at": "2026-10-30T09:43:59+01:00",
+    "body": "Build successful",
+    "user": {
+      "login": "autogits_obs_staging_bot"
+    }
+  },
+  {
+    "id": 318118,
+    "type": "comment",
+    "created_at": "2026-10-30T09:51:36+01:00",
+    "body": "openQA tests triggered: https://openqa.suse.de/tests/overview?build=%3Aproducts_PackageHub%3A3600%3Astgit&distri=opensuse&version=16.1",
+    "user": {
+      "login": "openqa-maintenance"
+    }
+  },
+  {
+    "id": 318310,
+    "type": "comment",
+    "created_at": "2026-10-30T11:48:50+01:00",
+    "body": "@opensuse-review : approve\n\nLGTM",
+    "user": {
+      "login": "mstrigl"
+    }
+  },
+  {
+    "id": 318311,
+    "type": "review",
+    "created_at": "2026-10-30T11:48:50+01:00",
+    "body": "mstrigl approved a review on behalf of opensuse-review",
+    "user": {
+      "login": "opensuse-review"
+    }
+  },
+  {
+    "id": 318312,
+    "type": "comment",
+    "created_at": "2026-10-30T11:48:51+01:00",
+    "body": "merge ok",
+    "user": {
+      "login": "mstrigl"
+    }
+  },
+  {
+    "id": 318313,
+    "type": "review",
+    "created_at": "2026-10-30T11:48:52+01:00",
+    "body": "review accept",
+    "user": {
+      "login": "mstrigl"
+    }
+  },
+  {
+    "id": 318679,
+    "type": "review",
+    "created_at": "2026-10-30T18:01:41+01:00",
+    "body": "",
+    "user": {
+      "login": "cmatos"
+    }
+  },
+  {
+    "id": 318680,
+    "type": "comment",
+    "created_at": "2026-10-30T18:01:48+01:00",
+    "body": "@maintenance-release-review: approve\r\nmerge ok",
+    "user": {
+      "login": "cmatos"
+    }
+  },
+  {
+    "id": 318681,
+    "type": "review",
+    "created_at": "2026-10-30T18:01:49+01:00",
+    "body": "cmatos approved a review on behalf of maintenance-release-review",
+    "user": {
+      "login": "maintenance-release-review"
+    }
+  },
+  {
+    "id": 325697,
+    "type": "review_request",
+    "created_at": "2026-11-09T10:41:36+01:00",
+    "body": "",
+    "user": {
+      "login": "rfrohl"
+    },
+    "assignee": {
+      "login": "packagehub-review"
+    }
+  }
+]
