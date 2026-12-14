@@ -163,7 +163,7 @@ pipelines:
               ./project-installcheck.py --debug check --store home:repo-checker/rebuilds -r openSUSE_PPC GNOME:Factory
               ./project-installcheck.py --debug check --store home:repo-checker/rebuilds -r openSUSE_Factory GNOME:Next
               ./project-installcheck.py --debug check --store home:repo-checker/rebuilds -r openSUSE_PPC GNOME:Next
-  Trigger.Rebuild.Leap_16_1:
+  Trigger.Rebuild.Leap_16_2:
     group: openSUSE.Checkers
     lock_behavior: unlockWhenFinished
     environment_variables:
@@ -181,9 +181,9 @@ pipelines:
           - repo-checker
         tasks:
           - script: |-
-              echo "Leap 16.1"
-              ./project-installcheck.py --debug check --store openSUSE:Leap:16.1:Staging/dashboard --no-rebuild openSUSE:Leap:16.1
-  Trigger.Rebuild.SLE_16_1_Backports:
+              echo "Leap 16.2"
+              ./project-installcheck.py --debug check --store openSUSE:Leap:16.2:Staging/dashboard --no-rebuild openSUSE:Leap:16.2
+  Trigger.Rebuild.SLE_16_2_Backports:
     group: openSUSE.Checkers
     lock_behavior: unlockWhenFinished
     environment_variables:
@@ -201,5 +201,5 @@ pipelines:
           - repo-checker
         tasks:
           - script: |-
-              echo "Backports SLE-16.1"
-              ./project-installcheck.py --debug check -r standard --store openSUSE:Backports:SLE-16.1:Staging/dashboard --no-rebuild openSUSE:Backports:SLE-16.1
+              echo "Backports SLE-16.2"
+              ./project-installcheck.py --debug check -r standard --store openSUSE:Backports:SLE-16.2:Staging/dashboard --no-rebuild openSUSE:Backports:SLE-16.2
