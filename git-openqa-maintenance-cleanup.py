@@ -98,6 +98,7 @@ def main(argv=None):
 
     if args.pr_id:
         pulls = [pr_api.get_pull(owner, repo, args.pr_id)]
+        args.older_than = 0
     else:
         pulls = list(pr_api.list_open_pulls(owner, repo, args.branch))
 
