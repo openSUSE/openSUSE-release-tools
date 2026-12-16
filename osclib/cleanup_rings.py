@@ -89,8 +89,12 @@ class CleanupRings(object):
             for subpkg in package.findall('subpkg'):
                 subpkg = subpkg.text
                 if subpkg in self.bin2src:
-                    if self.bin2src[subpkg] == name:
-                        # different archs
+                    if self.bin2src[subpkg].split(':')[0] == name.split(':')[0]:
+                        # different archs or multibuild flavor of the same package
+                        if ':' in self.bin2src[subpkg] and ':' not in name:
+                            self.bin2src[subpkg] = name
+                        continue
+                    if subpkg == 'preinstallimage' and name.startswith('preinstallimage'):
                         continue
                     print(f'# Binary {subpkg} is defined twice: {prj} {name}+{self.bin2src[subpkg]}')
                 self.bin2src[subpkg] = name
