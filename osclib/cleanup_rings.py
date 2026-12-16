@@ -117,7 +117,8 @@ class CleanupRings(object):
         url = makeurl(self.api.apiurl, ['build', project, '_result'])
         result_root = ET.parse(http_GET(url)).getroot()
         for repo in self.IMAGE_REPOSITORIES:
-            for image in result_root.xpath(f"result[@repository = '{repo}' and @arch = '{arch}']/status[@code != 'excluded' and @code != 'disabled']"):
+            xpath = f"result[@repository = '{repo}' and @arch = '{arch}']/status[@code != 'excluded' and @code != 'disabled']"
+            for image in result_root.xpath(xpath):
                 dvd = image.get('package')
                 url = makeurl(self.api.apiurl, ['build', project, repo, arch, dvd, '_buildinfo'])
                 buildinfo_root = ET.parse(http_GET(url)).getroot()
