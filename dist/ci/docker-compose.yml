@@ -7,6 +7,7 @@ x-testenv: &testenv
   image: registry.opensuse.org/opensuse/tools/images/containers_tumbleweed/osrt_testenv_tumbleweed:latest
   volumes:
     - "../..:/code"
+    - "../../dist/ci/testenv-tumbleweed/run_as_tester:/usr/bin/run_as_tester:ro"
   privileged: true
 
 services:

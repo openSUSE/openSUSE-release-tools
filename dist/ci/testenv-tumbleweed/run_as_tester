@@ -2,6 +2,14 @@
 
 set -e
 
-# This script is run from docker-compose within test container
-/usr/sbin/usermod -u $(stat -c %u /code/LICENSE) tester
+# This script is run from Compose within the test container
+uid=$(stat -c %u /code/LICENSE)
+
+# With rootless Podman the host user is mapped to UID 0 inside the container,
+# so there is no separate UID to assign to the tester user.
+if [ "$uid" -eq 0 ]; then
+    exec bash -c "cd /code && $*"
+fi
+
+/usr/sbin/usermod -u "$uid" tester
 /usr/bin/sudo -u tester bash -c "cd /code && $*"
