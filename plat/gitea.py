@@ -18,9 +18,9 @@ class API:
             raise RuntimeError("GITEA_ACCESS_TOKEN is not set. You need to set an access token for Gitea interaction to work.")
         return ret
 
-    def __init__(self, url):
+    def __init__(self, url, token=None):
         self.base_url = urljoin(url, "/api/v1/")
-        self.token = self.get_token()
+        self.token = token if token is not None else self.get_token()
 
     def request(self, method, path, raise_for_status=True, **kwargs):
         arg_headers = kwargs.get('headers') or {}
@@ -34,6 +34,19 @@ class API:
             ret.raise_for_status()
         return ret
 
+    def get_paged(self, path, params=None, limit=50, **kwargs):
+        page = 1
+        while True:
+            p = {**(params or {}), 'limit': limit, 'page': page}
+            res = self.get(path, params=p, **kwargs).json()
+            if not res:
+                break
+            for item in res:
+                yield item
+            if len(res) < limit:
+                break
+            page += 1
+
     def get(self, path, **kwargs):
         return self.request('GET', path, **kwargs)
 
@@ -42,6 +55,31 @@ class API:
 
     def delete(self, path, **kwargs):
         return self.request('DELETE', path, **kwargs)
+
+
+class PullRequestAPI:
+    """PullRequestAPI implementation for Gitea"""
+
+    def __init__(self, api):
+        self.api = api
+
+    def get_pull(self, owner, repo, pr):
+        return self.api.get(f'repos/{owner}/{repo}/pulls/{pr}').json()
+
+    def list_open_pulls(self, owner, repo, branch):
+        return self.api.get_paged(f'repos/{owner}/{repo}/pulls', params={'state': 'open', 'base_branch': branch})
+
+    def get_timeline(self, owner, repo, pr):
+        return self.api.get_paged(f'repos/{owner}/{repo}/issues/{pr}/timeline')
+
+    def get_reviews(self, owner, repo, pr):
+        return self.api.get_paged(f'repos/{owner}/{repo}/pulls/{pr}/reviews')
+
+    def delete_comment(self, owner, repo, comment_id):
+        self.api.delete(f'repos/{owner}/{repo}/issues/comments/{comment_id}')
+
+    def request_reviewers(self, owner, repo, pr, reviewers):
+        self.api.post(f'repos/{owner}/{repo}/pulls/{pr}/requested_reviewers', json={'reviewers': reviewers})
 
 
 class CommentAPI:
