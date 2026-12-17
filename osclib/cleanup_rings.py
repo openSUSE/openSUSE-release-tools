@@ -7,6 +7,8 @@ from osclib.memoize import memoize
 
 
 class CleanupRings(object):
+    IMAGE_REPOSITORIES = ('images', 'product')
+
     def __init__(self, api):
         self.bin2src = {}
         self.pkgdeps = {}
@@ -113,22 +115,27 @@ class CleanupRings(object):
 
     def check_image_bdeps(self, project, arch):
         url = makeurl(self.api.apiurl, ['build', project, '_result'])
-        root = ET.parse(http_GET(url)).getroot()
-        for image in root.xpath(f"result[@repository = 'images' and @arch = '{arch}']/status[@code != 'excluded' and @code != 'disabled']"):
-            dvd = image.get('package')
-            url = makeurl(self.api.apiurl, ['build', project, 'images', arch, dvd, '_buildinfo'])
-            root = ET.parse(http_GET(url)).getroot()
-            # Don't delete the image itself
-            self.pkgdeps[dvd.split(':')[0]] = f'MYdvd{self.api.rings.index(project)}'
-            for bdep in root.findall('bdep'):
-                if 'name' not in bdep.attrib:
-                    continue
-                b = bdep.attrib['name']
-                if b not in self.bin2src:
-                    print(f"{b} not found in bin2src")
-                    continue
-                b = self.bin2src[b]
-                self.pkgdeps[b] = f'MYdvd{self.api.rings.index(project)}'
+        result_root = ET.parse(http_GET(url)).getroot()
+        for repo in self.IMAGE_REPOSITORIES:
+            xpath = f"result[@repository = '{repo}' and @arch = '{arch}']/status[@code != 'excluded' and @code != 'disabled']"
+            for image in result_root.xpath(xpath):
+                dvd = image.get('package')
+                url = makeurl(self.api.apiurl, ['build', project, repo, arch, dvd, '_buildinfo'])
+                buildinfo_root = ET.parse(http_GET(url)).getroot()
+                # Don't delete the image itself
+                self.pkgdeps[dvd.split(':')[0]] = f'MYdvd{self.api.rings.index(project)}'
+                for bdep in buildinfo_root.findall('bdep'):
+                    if 'name' not in bdep.attrib:
+                        continue
+                    b = bdep.attrib['name']
+                    if b in self.bin2src:
+                        src = self.bin2src[b]
+                    else:
+                        src = bdep.attrib.get('package', '').split(':')[0]
+                        if not src or src not in self.sources:
+                            print(f"{b} not found in bin2src")
+                            continue
+                    self.pkgdeps[src] = f'MYdvd{self.api.rings.index(project)}'
 
     def check_buildconfig(self, project):
         url = makeurl(self.api.apiurl, ['build', project, 'standard', '_buildconfig'])
