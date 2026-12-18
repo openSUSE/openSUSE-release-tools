@@ -60,9 +60,13 @@ It can also be useful to work against a development copy of `osc` either to util
     # to utilize the wrapper for working on osc plugins from osrt checkout
     $(realpath ./osc)/../osc-wrapper.py --version
 
-Using [Docker Compose](https://docs.docker.com/compose/), a containerized OBS can be started via one command. The default credentials are `Admin` and `opensuse` on [0.0.0.0:3000](http://0.0.0.0:3000). You can change the port by setting the environment variable `OSRT_EXPOSED_OBS_PORT`.
+Using [Docker Compose](https://docs.docker.com/compose/) or [Podman Compose](https://github.com/containers/podman-compose), a containerized OBS can be started via one command. The default credentials are `Admin` and `opensuse` on [0.0.0.0:3000](http://0.0.0.0:3000). You can change the port by setting the environment variable `OSRT_EXPOSED_OBS_PORT`.
 
+    # Docker
     docker compose -f dist/ci/docker-compose.yml up api
+
+    # Podman
+    podman-compose -f dist/ci/docker-compose.yml up api
 
 To make things easier, you can add an alias to refer to this instance (do not forget to adjust the port if you are using a different one):
 
@@ -78,13 +82,15 @@ Then you can use the new `local` alias to access this new instance.
 
     osc -A local api /about
 
-Some tests will attempt to run against the local OBS, but not all. It's still recommended to run this through docker-compose (see below)
+Some tests will attempt to run against the local OBS, but not all. It's still recommended to run this through Docker Compose or Podman Compose (see below).
 
     pytest tests/*.py
 
 ## Running Continuous Integration
 
-This repository includes all the needed files to set up and run the Continuous Integration test suite. The idea is to use Docker Compose to orchestrate a set of containers, including an OBS instance, and run [the tests](tests/) on top of them. Although they automatically run [on GitHub Actions](https://github.com/features/actions) (more on that later), it is easy to run them locally. The following commands must be executed from the root of the repository.
+This repository includes all the needed files to set up and run the Continuous Integration test suite. The idea is to use Docker Compose or Podman Compose to orchestrate a set of containers, including an OBS instance, and run [the tests](tests/) on top of them. Although they automatically run [on GitHub Actions](https://github.com/features/actions) (more on that later), it is easy to run them locally. The following commands must be executed from the root of the repository.
+
+The examples below use `docker compose`. With Podman, install `podman-compose` (for example, `sudo zypper in python3-podman-compose`) and replace `docker compose` with `podman-compose`.
 
 
     # Mount the current path at the /code directory on the container
@@ -113,11 +119,14 @@ As mentioned before, the main repository uses GitHub Actions to automatically ru
 ### Debugging Failures in CI
 
 This section lists a few tricks to debug problems in the CI. You will use your local setup so, as a first step, you need to be able to run the tests as described in the previous section.
+
+If you use Podman, replace `docker compose` with `podman-compose` in the commands below.
+
 To see the logs from all the containers, the following command can be executed:
 
   docker compose -f dist/ci/docker-compose.yml logs -f --tail=10
 
-You can run commands in any container by using the docker-compose `exec` command. For instance, you can connect to a container through a shell with the following command (in this case, it will connect to the container behind the `api` service):
+You can run commands in any container by using the Compose `exec` command. For instance, you can connect to a container through a shell with the following command (in this case, it will connect to the container behind the `api` service):
 
   docker compose -f dist/ci/docker-compose.yml exec api sh
 
@@ -133,7 +142,7 @@ Finally, if you miss anything for debugging, you can use `zypper` to install it.
 
 ### Adding tests
 
-Testing the release tools isn't quite trivial as a lot of these tools rely on running openSUSE infrastructure. Some of the workflows we replay (not mock) in above described docker-compose setup. So each test will setup the required projects and e.g. staging workflows in a local containerized OBS installation and then do its assertions. If you want to add coverage, best check existing unit tests in tests/*.py. A generic test case looks similiar to this:
+Testing the release tools isn't quite trivial as a lot of these tools rely on running openSUSE infrastructure. Some of the workflows we replay (not mock) in above described Compose setup. So each test will setup the required projects and e.g. staging workflows in a local containerized OBS installation and then do its assertions. If you want to add coverage, best check existing unit tests in tests/*.py. A generic test case looks similiar to this:
 
 ``` {.python title="Basic Test Example" }
 class TestExample(unittest.TestCase):
