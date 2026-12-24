@@ -361,7 +361,7 @@ def origin_find_fallback(apiurl, target_project, package, source_hash, user):
     # Search accepted requests (newest to oldest), find the last review made by
     # the specified user, load comment as annotation, and extract origin.
     request_actions = request_action_list_source(apiurl, target_project, package, states=['accepted'])
-    for request, action in sorted(request_actions, key=lambda i: i[0].reqid, reverse=True):
+    for request, action in sorted(request_actions, key=lambda i: int(i[0].reqid), reverse=True):
         annotation = origin_annotation_load(request, action, user)
         if not annotation:
             continue
@@ -705,7 +705,7 @@ def origin_history(apiurl, target_project, package, user):
     history = []
 
     request_actions = request_action_list_source(apiurl, target_project, package, states=['all'])
-    for request, action in sorted(request_actions, key=lambda i: i[0].reqid, reverse=True):
+    for request, action in sorted(request_actions, key=lambda i: int(i[0].reqid), reverse=True):
         annotation = origin_annotation_load(request, action, user)
         history.append({
             # Not completely accurate, but more useful to have non-annotated
@@ -737,7 +737,7 @@ def origin_update(apiurl, target_project, package):
         # change_devel request as automatic follow-up to approval.
         config = config_load(apiurl, target_project)
         request_actions = request_action_list_source(apiurl, target_project, package, states=['accepted'])
-        for request, action in sorted(request_actions, key=lambda i: i[0].reqid, reverse=True):
+        for request, action in sorted(request_actions, key=lambda i: int(i[0].reqid), reverse=True):
             annotation = origin_annotation_load(request, action, config['review-user'])
             if not annotation:
                 continue
@@ -815,7 +815,7 @@ def origin_update_pending(apiurl, origin_project, package, target_project, polic
     apiurl_remote, project_remote = project_remote_apiurl(apiurl, origin_project)
     request_actions = request_action_list_source(
         apiurl_remote, project_remote, package, include_release=True)
-    for request, action in sorted(request_actions, key=lambda i: i[0].reqid, reverse=True):
+    for request, action in sorted(request_actions, key=lambda i: int(i[0].reqid), reverse=True):
         reviews_not_allowed = reviews_filter_allowed(
             reviews_remaining(request, True), policy['pending_submission_allowed_reviews_update'])
         if len(reviews_not_allowed):
