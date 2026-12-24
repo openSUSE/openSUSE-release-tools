@@ -43,6 +43,7 @@ class CheckSource(ReviewBot.ReviewBot):
         self.request_default_return = True
 
         self.skip_add_reviews = False
+        self.checkout_dir = '~/co'
 
     def target_project_config(self, project: str) -> None:
         # Load project config and allow for remote entries.
@@ -139,7 +140,19 @@ class CheckSource(ReviewBot.ReviewBot):
 
         return ret
 
-    def check_source_submission_v2(
+    def checkout_path(self) -> str:
+        return os.path.expanduser(os.path.join(self.checkout_dir, str(self.request.reqid)))
+
+    def check_source_submission_v2(self, *args, **kwargs) -> Optional[bool]:
+        oldcwd = os.getcwd()
+        try:
+            return self._check_source_submission_v2(*args, **kwargs)
+        finally:
+            # Always remove the checkout, also when a check declines the request.
+            os.chdir(oldcwd)
+            shutil.rmtree(self.checkout_path(), ignore_errors=True)
+
+    def _check_source_submission_v2(
             self,
             source_project: str,
             source_package: str,
@@ -270,7 +283,7 @@ class CheckSource(ReviewBot.ReviewBot):
             return False
 
         # Checkout and see if renaming package screws up version parsing.
-        copath = os.path.expanduser(f'~/co/{self.request.reqid}')
+        copath = self.checkout_path()
         if os.path.exists(copath):
             self.logger.warning(f'directory {copath} already exists')
             shutil.rmtree(copath)
@@ -819,6 +832,8 @@ class CommandLineInterface(ReviewBot.CommandLineInterface):
 
         parser.add_option('--skip-add-reviews', action='store_true', default=False,
                           help='skip adding review after completing checks')
+        parser.add_option('--checkout-dir', default='~/co',
+                          help='directory for the temporary package checkouts (default: %default)')
 
         return parser
 
@@ -826,6 +841,7 @@ class CommandLineInterface(ReviewBot.CommandLineInterface):
         bot = ReviewBot.CommandLineInterface.setup_checker(self)
 
         bot.skip_add_reviews = self.options.skip_add_reviews
+        bot.checkout_dir = self.options.checkout_dir
 
         return bot
 
