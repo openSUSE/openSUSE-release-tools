@@ -2,6 +2,8 @@ import logging
 from . import OBSLocal
 from check_source import CheckSource
 import os
+import tempfile
+from unittest import mock
 from osc.core import get_request_list
 import pytest
 
@@ -268,6 +270,31 @@ class TestCheckSource(OBSLocal.TestCase):
 
         review = self.assertReview(req_id, by_user=(self.bot_user, 'declined'))
         self.assertEqual('For product submissions, you cannot use setBadness. Use filters in blowfish/blowfish-rpmlintrc.', review.comment)
+
+    @pytest.mark.usefixtures("default_config")
+    def test_checkout_removed_after_decline(self):
+        """Uses the checkout directory and removes the checkout when it declines a request"""
+        self._setup_devel_project(devel_files='blowfish-with-rpmlintrc')
+
+        req_id = self.wf.create_submit_request(self.devel_package.project,
+                                               self.devel_package.name, add_commit=False).reqid
+
+        checkout_paths = []
+        checkout_package = CheckSource.checkout_package
+
+        def record_checkout(*args, **kwargs):
+            checkout_paths.append(kwargs['pathname'])
+            return checkout_package(*args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as checkout_dir:
+            self.review_bot.checkout_dir = checkout_dir
+            self.review_bot.set_request_ids([req_id])
+            with mock.patch.object(CheckSource, 'checkout_package', side_effect=record_checkout):
+                self.review_bot.check_requests()
+
+            self.assertReview(req_id, by_user=(self.bot_user, 'declined'))
+            self.assertEqual(checkout_paths, [os.path.join(checkout_dir, req_id)] * 2)
+            self.assertEqual(os.listdir(checkout_dir), [])
 
     @pytest.mark.usefixtures("default_config")
     def test_remote_service(self):
