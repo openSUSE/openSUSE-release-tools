@@ -454,7 +454,7 @@ class CheckSource(ReviewBot.ReviewBot):
                     return False
 
                 if re.search(r'\nVendor:', content):
-                    self.review_messages['declined'] = "{spec} contains a Vendor line, this is forbidden."
+                    self.review_messages['declined'] = f"{spec} contains a Vendor line, this is forbidden."
                     return False
 
                 if not re.search(r'\n%changelog\s', content) and not re.search(r'\n%changelog$', content):
