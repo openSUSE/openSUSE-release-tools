@@ -890,20 +890,16 @@ def origin_updatable(apiurl):
         'OSRT:OriginUpdateSkip',
     ], locked=False)
 
+    updatable = []
     for project in projects:
-        updatable = False
-
         # Look for at least one origin that allows automatic updates.
         config = config_load(apiurl, project)
         for origin, values in config_origin_generator(config['origins'], skip_workarounds=True):
             if values['automatic_updates']:
-                updatable = True
+                updatable.append(project)
                 break
 
-        if not updatable:
-            projects.remove(project)
-
-    return projects
+    return updatable
 
 
 @memoize(session=True)

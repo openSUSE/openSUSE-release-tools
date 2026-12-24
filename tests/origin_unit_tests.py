@@ -66,3 +66,18 @@ class TestOriginRequestOrder(unittest.TestCase):
         policy = {'pending_submission_allowed_reviews_update': []}
         origin.origin_update_pending(APIURL, 'origin', PACKAGE, PROJECT, policy, True, 0)
         self.assertEqual(request_create_submit.call_args[0][1], 'newest')
+
+
+class TestOriginUpdatable(unittest.TestCase):
+    def setUp(self):
+        memoize_session_reset()
+
+    def test_consecutive_projects_without_automatic_updates(self):
+        automatic_updates = {'a': False, 'b': False, 'c': True, 'd': False, 'e': False}
+
+        def config_load(apiurl, project):
+            return {'origins': [{'origin': {'automatic_updates': automatic_updates[project]}}]}
+
+        with patch.object(origin, 'project_attributes_list', return_value=list(automatic_updates)), \
+                patch.object(origin, 'config_load', config_load):
+            self.assertEqual(origin.origin_updatable(APIURL), ['c'])
